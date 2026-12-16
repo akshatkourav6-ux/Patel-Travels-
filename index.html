@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patel Travels — Car Rental &amp; Booking</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162032;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --whatsapp: #22c55e;
+      --whatsapp-dark: #16a34a;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 36px 18px 24px;
+    }
+
+    .hero-box {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 720px;
+      margin-bottom: 20px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-call {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-call:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-wa {
+      background: var(--whatsapp);
+      color: #052e16;
+    }
+
+    .btn-wa:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 18px;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .car-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .car-tag {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .car-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .car-points {
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      display: grid;
+      gap: 6px;
+    }
+
+    .booking-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      max-width: 1100px;
+      margin: 20px auto 0;
+      padding: 24px 18px 36px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .flex {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .modal-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .summary-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      white-space: pre-line;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">Patel Travels</div>
+      <nav class="nav-links">
+        <a href="#cars">Vehicles</a>
+        <a href="#booking">Booking</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-box">
+      <span class="badge">Available 24×7 • Trusted Travel Service</span>
+      <h1>Patel Travels — Comfortable &amp; Reliable Car Rental</h1>
+      <p class="hero-sub">
+        Well-maintained vehicles for local rides, outstation trips, family tours, and weddings. Book instantly via direct call or WhatsApp.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-call" href="tel:+917974006354">Call Now: +91 79740 06354</a>
+        <a class="btn btn-wa" href="https://wa.me/919407321149?text=Hello%20Patel%20Travels%2C%20I%20would%20like%20to%20book%20a%20car." target="_blank" rel="noopener">WhatsApp Booking</a>
+        <a class="btn btn-outline" href="#booking">Fill Booking Form</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="cars" class="section">
+    <h2 class="section-title">Available Vehicles</h2>
+    <p class="section-desc">Choose the vehicle that best fits your journey.</p>
+
+    <div class="grid">
+      <div class="car-card">
+        <div>
+          <div class="car-tag">Sedan • 4+1 Seater</div>
+          <div class="car-name">Swift Dzire</div>
+          <ul class="car-points">
+            <li>• Ideal for city rides, airport transfers, and small families</li>
+            <li>• Comfortable AC cabin with great mileage</li>
+            <li>• Experienced and courteous driver</li>
+          </ul>
+        </div>
+        <button class="btn btn-call" type="button" onclick="selectVehicle('Swift Dzire')">Book Swift Dzire</button>
+      </div>
+
+      <div class="car-card">
+        <div>
+          <div class="car-tag">MPV • 6+1 / 7+1 Seater</div>
+          <div class="car-name">Innova Crysta</div>
+          <ul class="car-points">
+            <li>• Best for long outstation trips and group travel</li>
+            <li>• Extra legroom and spacious luggage capacity</li>
+            <li>• Smooth ride with premium comfort</li>
+          </ul>
+        </div>
+        <button class="btn btn-call" type="button" onclick="selectVehicle('Innova Crysta')">Book Innova Crysta</button>
+      </div>
+
+      <div class="car-card">
+        <div>
+          <div class="car-tag">SUV • 6+1 / 7+1 Seater</div>
+          <div class="car-name">Scorpio</div>
+          <ul class="car-points">
+            <li>• Built for all road conditions and rugged routes</li>
+            <li>• Popular choice for family trips and special events</li>
+            <li>• Powerful performance and safe travel</li>
+          </ul>
+        </div>
+        <button class="btn btn-call" type="button" onclick="selectVehicle('Scorpio')">Book Scorpio</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking" class="section">
+    <h2 class="section-title">Instant Booking Form</h2>
+    <p class="section-desc">Fill in your trip details and send your booking request via WhatsApp.</p>
+
+    <form id="bookingForm" class="booking-box">
+      <div class="form-grid">
+        <div class="field">
+          <label for="name">Your Name *</label>
+          <input id="name" type="text" placeholder="Enter your name" required />
+        </div>
+        <div class="field">
+          <label for="phone">Mobile Number *</label>
+          <input id="phone" type="tel" placeholder="10-digit mobile number" required />
+        </div>
+        <div class="field">
+          <label for="vehicle">Select Vehicle *</label>
+          <select id="vehicle" required>
+            <option value="Swift Dzire">Swift Dzire</option>
+            <option value="Innova Crysta">Innova Crysta</option>
+            <option value="Scorpio">Scorpio</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="date">Travel Date *</label>
+          <input id="date" type="date" required />
+        </div>
+        <div class="field">
+          <label for="pickupLoc">Pickup Location *</label>
+          <input id="pickupLoc" type="text" placeholder="Enter pickup location" required />
+        </div>
+        <div class="field">
+          <label for="dropLoc">Drop Location *</label>
+          <input id="dropLoc" type="text" placeholder="Enter drop location" required />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-wa" type="submit">Review Booking</button>
+        <a class="btn btn-call" href="tel:+917974006354">Call Directly</a>
+      </div>
+    </form>
+  </section>
+
+  <footer id="contact">
+    <div>
+      <strong>Patel Travels</strong> — Swift Dzire, Innova Crysta &amp; Scorpio
+    </div>
+    <div>
+      Call: <a href="tel:+917974006354"><strong>+91 79740 06354</strong></a> |
+      WhatsApp: <a href="https://wa.me/919407321149" target="_blank" rel="noopener"><strong>+91 94073 21149</strong></a>
+    </div>
+  </footer>
+
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3>Review Booking Details</h3>
+      <div id="modalSummary" class="summary-box"></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" type="button" onclick="closeModal()">Close</button>
+        <a id="whatsappSendBtn" class="btn btn-wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function selectVehicle(vehicleName) {
+      const select = document.getElementById('vehicle');
+      if (select) {
+        select.value = vehicleName;
+      }
+      const bookingSection = document.getElementById('booking');
+      if (bookingSection) {
+        bookingSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const vehicle = document.getElementById('vehicle').value.trim();
+      const date = document.getElementById('date').value.trim();
+      const pickup = document.getElementById('pickupLoc').value.trim();
+      const drop = document.getElementById('dropLoc').value.trim();
+
+      const message =
+        `Hello Patel Travels, I would like to book a vehicle:\n` +
+        `• Name: ${name}\n` +
+        `• Mobile: ${phone}\n` +
+        `• Vehicle: ${vehicle}\n` +
+        `• Date: ${date}\n` +
+        `• Pickup: ${pickup}\n` +
+        `• Drop: ${drop}`;
+
+      document.getElementById('modalSummary').textContent = message;
+      document.getElementById('whatsappSendBtn').href =
+        `https://wa.me/919407321149?text=${encodeURIComponent(message)}`;
+
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+
+    function closeModal() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  </script>
+</body>
+</html>
